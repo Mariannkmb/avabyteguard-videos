@@ -20,7 +20,7 @@ export default function IdentityMysteryBanner() {
             alt=""
             className="absolute bottom-0 right-[8%] h-[94%] w-auto drop-shadow-[0_0_14px_rgba(255,255,255,.3)] transition duration-500 group-hover:-translate-x-2"
           />
-          <span className="absolute right-[30%] top-8 -rotate-[10deg] rounded-md border-4 border-[#d33a2e] px-3 py-0.5 font-serif text-xl font-black uppercase tracking-[0.12em] text-[#d33a2e] opacity-90 lg:right-[28%]">
+          <span className="absolute right-[30%] top-8 -rotate-[7deg] rounded-md border-4 border-[#ff4b3e] bg-[#120606]/85 px-4 py-1 [font-family:Arial,Helvetica,sans-serif] text-xl font-black uppercase tracking-[0.16em] text-[#ff5a4d] shadow-[0_8px_18px_rgba(0,0,0,.55)] [text-shadow:0_0_10px_rgba(255,75,62,.45)] lg:right-[28%]">
             Unsolved
           </span>
         </div>
@@ -57,7 +57,7 @@ export default function IdentityMysteryBanner() {
             alt=""
             className="absolute bottom-0 right-6 h-[92%] w-auto drop-shadow-[0_0_12px_rgba(255,255,255,.3)]"
           />
-          <span className="absolute left-6 top-14 -rotate-[10deg] rounded-md border-4 border-[#d33a2e] px-3 py-0.5 font-serif text-lg font-black uppercase tracking-[0.12em] text-[#d33a2e]">
+          <span className="absolute left-6 top-14 -rotate-[7deg] rounded-md border-4 border-[#ff4b3e] bg-[#120606]/85 px-3 py-1 [font-family:Arial,Helvetica,sans-serif] text-lg font-black uppercase tracking-[0.16em] text-[#ff5a4d] [text-shadow:0_0_10px_rgba(255,75,62,.45)]">
             Unsolved
           </span>
         </div>
