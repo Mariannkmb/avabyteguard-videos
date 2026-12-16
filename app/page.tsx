@@ -71,8 +71,11 @@ export default function Home() {
         </div>
       </section>
 
-      <AiReadinessBanner />
-      <IdentityMysteryBanner />
+      {/* The two banners share one grid so they are always the same height on tablets and computers */}
+      <div className="md:grid md:auto-rows-fr">
+        <IdentityMysteryBanner />
+        <AiReadinessBanner />
+      </div>
 
       <section className="px-8 py-10 space-y-10">
         {years.map((year) => (

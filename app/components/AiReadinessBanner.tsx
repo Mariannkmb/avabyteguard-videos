@@ -127,7 +127,7 @@ export default function AiReadinessBanner() {
     <section id="ai-readiness" className="scroll-mt-6 px-4 pt-10 sm:px-8">
       <a
         href="/ai-readiness"
-        className="group relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-[#070B24] transition hover:border-[#F2B14C]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B14C]"
+        className="group relative block w-full overflow-hidden rounded-2xl border border-white/10 bg-[#070B24] transition hover:border-[#F2B14C]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B14C] md:flex md:h-full md:items-center"
       >
         {/* tablet and desktop: the scene fills the card behind the text */}
         <NightScene id="wide" viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 hidden h-full w-full md:block" />
