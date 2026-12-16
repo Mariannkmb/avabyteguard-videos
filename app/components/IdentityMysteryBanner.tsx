@@ -21,6 +21,24 @@ function Polaroid({ className, caption }: { className: string; caption: boolean 
   );
 }
 
+function CaseFolder({ className }: { className: string }) {
+  return (
+    <div className={"absolute " + className}>
+      {/* sheet of paper sticking out of the folder */}
+      <div className="absolute -top-2 left-[8%] h-[60%] w-[84%] rotate-[3deg] rounded-sm bg-[#f3ecdc] shadow-[0_2px_6px_rgba(0,0,0,.35)]" />
+      {/* tab */}
+      <div className="absolute -top-5 left-3 h-7 w-[38%] rounded-t-lg bg-[#d8ae55]" />
+      {/* front cover */}
+      <div className="absolute inset-0 rounded-md rounded-tl-none bg-gradient-to-br from-[#e6c473] via-[#d8ae55] to-[#b98b35] shadow-[0_16px_34px_rgba(0,0,0,.65)]">
+        <div className="absolute inset-x-3 top-3 h-px bg-[#8a6424]/30" />
+        <span className="absolute bottom-3 left-4 hidden whitespace-nowrap font-mono text-[10px] lg:block font-bold uppercase tracking-[0.2em] text-[#5a4220]/80">
+          Case file · Confidential
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export default function IdentityMysteryBanner() {
   return (
     <section id="identity-mystery" className="scroll-mt-6 px-4 pt-10 sm:px-8">
@@ -34,6 +52,7 @@ export default function IdentityMysteryBanner() {
           <img src="/identity-mystery/img/bg-night.jpg" alt="" className="h-full w-full object-cover object-right-bottom" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#08090c] via-[#08090c]/85 to-[#08090c]/10" />
           <div className="absolute bottom-0 right-[6%] h-16 w-72 rounded-[50%] bg-[radial-gradient(rgba(255,230,170,.45),transparent_70%)]" />
+          <CaseFolder className="right-[17%] top-[9%] h-[52%] w-[190px] -rotate-[4deg] lg:right-[19.5%] lg:h-[64%] lg:w-[270px]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/identity-mystery/img/det-stand.png"
@@ -75,6 +94,7 @@ export default function IdentityMysteryBanner() {
             alt=""
             className="absolute bottom-0 right-6 h-[94%] w-auto drop-shadow-[0_0_12px_rgba(255,255,255,.3)]"
           />
+          <CaseFolder className="left-3 top-6 h-[76%] w-[175px] -rotate-[4deg] sm:w-[200px]" />
           <Polaroid caption={false} className="left-7 top-8 w-[120px] sm:w-[140px]" />
           <span className={stamp + " left-5 top-[62%] px-3 py-0.5 text-base"}>Unsolved</span>
         </div>
