@@ -31,7 +31,7 @@ export default function IdentityMysteryBanner() {
         {/* tablet and desktop: the night scene fills the card behind the text */}
         <div className="absolute inset-0 hidden md:block" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/identity-mystery/img/bg-night.jpg" alt="" className="h-full w-full object-cover object-right" />
+          <img src="/identity-mystery/img/bg-night.jpg" alt="" className="h-full w-full object-cover object-right-bottom" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#08090c] via-[#08090c]/85 to-[#08090c]/10" />
           <div className="absolute bottom-0 right-[6%] h-16 w-72 rounded-[50%] bg-[radial-gradient(rgba(255,230,170,.45),transparent_70%)]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -67,7 +67,7 @@ export default function IdentityMysteryBanner() {
         {/* phones: the scene sits under the text, with the investigator and the HQ polaroid */}
         <div className="relative h-52 overflow-hidden sm:h-60 md:hidden" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/identity-mystery/img/bg-night.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-right" />
+          <img src="/identity-mystery/img/bg-night.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-right-bottom" />
           <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#0b0d12] to-transparent" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
