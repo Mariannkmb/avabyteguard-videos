@@ -76,6 +76,7 @@ button:focus-visible{outline:3px solid var(--redb);outline-offset:2px}button:dis
 .led{animation:pulse 1.2s infinite}.pin{animation:pinb 1s infinite alternate}@keyframes pinb{to{transform:translateY(-5px)}}
 .side{display:grid;gap:14px}
 .interview{padding:16px}
+.interview.closed{display:none}
 .wit{display:flex;gap:12px;align-items:center;border-bottom:1px dashed #b9aa8b;padding-bottom:10px}
 .wit{background-size:cover;background-position:center;margin:6px -16px 0;padding:12px 16px}.wit img{width:104px;height:104px;object-fit:cover;flex:none;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);transform:rotate(-2deg)}
 .wit h3{font-size:24px;text-transform:uppercase;color:#1d1810}
@@ -489,7 +490,7 @@ function start(){$('#tokBox').style.display='';left=MAX;done={};seq=[];qPts=0;hi
  caseHeader();rebuildHunches();SFX.page();
  $('#clock').textContent='0:00';clearInterval(tick);tick=setInterval(()=>{secs++;$('#clock').textContent=fmt(secs);if(secs===50||secs===100||secs===150)hint('whyTime')},1000);
  $$('.room').forEach(g=>{g.classList.remove('here');g.querySelector('.cnt').textContent=''});
- $('#det').style.transform='translate(30px,552px)';detX=30;$('#detImg').setAttribute('href','img/det-stand.png');$('#iv').classList.add('closed');$('#hint').classList.remove('hide');evlog();tok();show('game')}
+ $('#det').style.transform='translate(30px,552px)';detX=30;$('#detImg').setAttribute('href','img/det-stand.png');$('#iv').classList.add('closed');['#ivLab','#wit','#qs','#ivNote'].forEach(x=>$(x).innerHTML='');$('#hint').classList.remove('hide');evlog();tok();show('game')}
 function enter(r,quiet){room=r;const R=ROOMS.find(x=>x.id===r),d=$('#det');
  if(!quiet){d.classList.remove('walk');void d.getBoundingClientRect();d.classList.add('walk');
   const nx=R.x+R.w-40;$('#detFlip').setAttribute('transform',nx<detX?'scale(-1,1)':'');detX=nx;$('#detImg').setAttribute('href','img/det-walk.png');clearTimeout(detT);detT=setTimeout(()=>{$('#detImg').setAttribute('href','img/det-stand.png');$('#detFlip').setAttribute('transform','')},950);
