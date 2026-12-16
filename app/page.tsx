@@ -4,6 +4,7 @@ import { useState } from "react";
 import ByteMuncher from "./components/ByteMuncher";
 import ZoneGuard from "./components/ZoneGuard";
 import AiReadinessBanner from "./components/AiReadinessBanner";
+import IdentityMysteryBanner from "./components/IdentityMysteryBanner";
 import SiteNav from "./components/SiteNav";
 
 const videos = [
@@ -71,6 +72,7 @@ export default function Home() {
       </section>
 
       <AiReadinessBanner />
+      <IdentityMysteryBanner />
 
       <section className="px-8 py-10 space-y-10">
         {years.map((year) => (
