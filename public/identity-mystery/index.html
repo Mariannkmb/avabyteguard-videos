@@ -77,8 +77,8 @@ button:focus-visible{outline:3px solid var(--redb);outline-offset:2px}button:dis
 .startcue::after{content:'';position:absolute;left:50%;bottom:-11px;margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top-color:#f2b14c;animation:cueBob 1.2s ease-in-out infinite}
 @keyframes cueBob{50%{transform:translateY(5px)}}
 body.fresh .startcue{display:flex}
-body.fresh .room .frame{animation:roomGlow 1.6s ease-in-out infinite}
-@keyframes roomGlow{0%,100%{stroke:#111214;stroke-width:5}50%{stroke:#f2b14c;stroke-width:7}}
+body.fresh .room .frame{animation:roomGlow 2.6s ease-in-out infinite}
+@keyframes roomGlow{0%,100%{stroke:#111214;stroke-width:5}50%{stroke:rgba(242,177,76,.6);stroke-width:2.5}}
 body.noq #accuse{background:transparent;color:var(--soft);border-color:rgba(239,230,210,.35)}
 body.noq #accuse:hover{color:#fff;border-color:var(--red)}
 #det{transition:transform .9s ease}
