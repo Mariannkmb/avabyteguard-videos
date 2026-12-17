@@ -71,6 +71,7 @@ button:focus-visible{outline:3px solid var(--redb);outline-offset:2px}button:dis
 .room{cursor:pointer}.room .glass{transition:fill .25s}.room:hover .glass,.room:focus .glass{fill:rgba(242,200,121,.16)}
 .room.here .frame{stroke:var(--redb);stroke-width:4}
 .room:focus{outline:none}
+.cred{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--red);font:500 14px/1.45 Inter,sans-serif;color:var(--pmut)}
 /* first-step guide: until a room is opened the rooms glow and a callout points at them */
 .startcue{display:none;align-items:center;gap:12px;margin:0 auto 12px;max-width:560px;background:#f2b14c;color:#1d1609;border-radius:10px;padding:10px 16px;font:600 15px/1.35 Inter,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.45);position:relative}
 .startcue b{font:600 13px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#1d1609;color:#f2b14c;border-radius:6px;padding:4px 9px;white-space:nowrap;flex-shrink:0}
@@ -258,7 +259,7 @@ body[data-s="game"]{background:linear-gradient(rgba(5,7,12,.30),rgba(5,7,12,.55)
 <div id="intro" class="wrap"><div class="paper cover">
   <span class="clip"></span>
   <div class="chead"><div><span class="no" data-t="coverNo"></span><h1 data-t="title"></h1><p class="sub" data-t="sub"></p>
-   <p class="tw mis" data-t="mission"></p></div>
+   <p class="tw mis" data-t="mission"></p><p class="cred" data-t="cred"></p></div>
   <div class="polar"><img src="img/hq.jpg" alt="" width="1200" height="900"><p class="tw" data-t="polar"></p></div></div>
   <ol class="steps3">
    <li><span class="sn">1</span><svg class="i"><use href="#warn"/></svg><b data-t="s1h"></b><span data-t="s1"></span></li>
@@ -338,7 +339,7 @@ body[data-s="game"]{background:linear-gradient(rgba(5,7,12,.30),rgba(5,7,12,.55)
 {
 const UI={
 en:{coverNo:'CRIMINAL REPORT · ACME HOLDINGS HQ',polar:'HQ, London · night shift',title:'An Identity Crime Mystery',sub:'Identity Case Files',
- mission:'Something just went wrong at Acme HQ. Find out who did it, how, and where they got in.',moreH:'How points work, and tips',
+ mission:'Something just went wrong at Acme HQ. Find out who did it, how, and where they got in.',cred:'Built from MSc research on human, machine and AI-agent identity. Every case is based on a real incident.',moreH:'How points work, and tips',
  howH:'How a case works',s1h:'Read the alert',s1:'What just happened, plus a first clue.',
  s2h:'Interview the staff',s2:'Tap a room, ask a question. 5 questions per case.',
  s3h:'Name the culprit',s3:'Who, how and where. Then see the real case.',
@@ -366,7 +367,7 @@ en:{coverNo:'CRIMINAL REPORT · ACME HOLDINGS HQ',polar:'HQ, London · night shi
  shareH:'Share your result',share:(s,n,r,t)=>`I solved ${s} of ${n} identity cases at Acme HQ and was promoted to "${r}" with ${t} points. Humans, machines or AI agents: can you catch them?`,copy:'Copy text',copied:'Copied',copyFail:'Select the text to copy it',again:'Play new cases',compare:'Compare notes with Mariann on LinkedIn',
  good:'Case solved',close2:'So close',away:'The culprit got away',found:'found',solvedB:'solved',fast:'fast',saved:'questions saved',reqHelp:'Tap a room on the building'},
 es:{coverNo:'INFORME CRIMINAL · SEDE DE ACME HOLDINGS',polar:'Sede, Londres · turno de noche',title:'Un misterio de crímenes de identidad',sub:'Expedientes de identidad',
- mission:'Algo acaba de salir mal en la sede de Acme. Descubre quién fue, cómo lo hizo y por dónde entró.',moreH:'Cómo se ganan puntos y consejos',
+ mission:'Algo acaba de salir mal en la sede de Acme. Descubre quién fue, cómo lo hizo y por dónde entró.',cred:'Creado a partir de una investigación de máster sobre la identidad de personas, máquinas y agentes de IA. Cada caso se basa en un incidente real.',moreH:'Cómo se ganan puntos y consejos',
  howH:'Cómo funciona un caso',s1h:'Lee la alerta',s1:'Qué acaba de pasar, y una primera pista.',
  s2h:'Entrevista al personal',s2:'Toca una sala y haz una pregunta. 5 preguntas por caso.',
  s3h:'Nombra al culpable',s3:'Quién, cómo y dónde. Luego, el caso real.',

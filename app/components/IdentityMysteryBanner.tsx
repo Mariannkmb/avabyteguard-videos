@@ -69,7 +69,10 @@ export default function IdentityMysteryBanner() {
           <span className="text-sm font-semibold uppercase tracking-[0.24em] text-[#e0473c]">Identity Case Files</span>
           <p className="max-w-xl text-base text-gray-200 sm:text-lg">
             Night shift at a London HQ, and something just went wrong. Interview the staff and name the culprit: a
-            human, a machine or an AI agent. Every case is based on a real incident.
+            human, a machine or an AI agent.{" "}
+            <span className="font-semibold text-[#F2B14C]">
+              Real breaches that caught real companies out. Can you crack all three?
+            </span>
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="rounded-full bg-[#c0261c] px-6 py-3 font-bold text-white transition group-hover:translate-x-1">
