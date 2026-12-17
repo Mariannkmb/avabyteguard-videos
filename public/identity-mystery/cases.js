@@ -29,7 +29,7 @@ const POOL=[
   ai:[q('Did you process this payment?','¿Procesaste tú este pago?',"No. I don't touch payments.",'No. Yo no toco los pagos.'),
         q('Did you read the invoice?','¿Leíste la factura?',null),
         q('Any new connectors?','¿Algún conector nuevo?',null)]},
- why:["A real supplier's mailbox was hacked, then used to send a \"new bank details\" invoice. The human, Ana, was fooled, not hacked. The fix: call back on a number you already have before changing bank details.","Hackearon el buzón real de un proveedor y lo usaron para enviar una factura con «nuevos datos bancarios». A la persona, Ana, la engañaron; no la hackearon. La solución: antes de cambiar datos bancarios, llamar a un número que ya tengas."],
+ why:["A real supplier's mailbox was hacked, then used to send a \"new bank details\" invoice. The human, Ana, was fooled, not hacked. The fix: before changing bank details, call the supplier on the phone number you already had on file, never the one in the email.","Hackearon el buzón real de un proveedor y lo usaron para enviar una factura con «nuevos datos bancarios». A la persona, Ana, la engañaron; no la hackearon. La solución: antes de cambiar datos bancarios, llamar al proveedor al teléfono que ya tenías registrado, nunca al que viene en el correo."],
  real:['FBI IC3, 2023: business email compromise caused about US$2.9 billion in reported losses.','FBI IC3, 2023: el fraude por compromiso del correo empresarial causó unos 2.900 millones de dólares en pérdidas denunciadas.']},
 {id:'IR-2026-012',who:0,time:'16:40',ans:{tool:0,room:'mail'},
  alert:['£1.8m wired to five new bank accounts','Se transfirieron £1,8 M a cinco cuentas bancarias nuevas'],
