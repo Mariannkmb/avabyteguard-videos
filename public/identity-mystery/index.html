@@ -71,6 +71,16 @@ button:focus-visible{outline:3px solid var(--redb);outline-offset:2px}button:dis
 .room{cursor:pointer}.room .glass{transition:fill .25s}.room:hover .glass,.room:focus .glass{fill:rgba(242,200,121,.16)}
 .room.here .frame{stroke:var(--redb);stroke-width:4}
 .room:focus{outline:none}
+/* first-step guide: until a room is opened the rooms glow and a callout points at them */
+.startcue{display:none;align-items:center;gap:12px;margin:0 auto 12px;max-width:560px;background:#f2b14c;color:#1d1609;border-radius:10px;padding:10px 16px;font:600 15px/1.35 Inter,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.45);position:relative}
+.startcue b{font:600 13px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#1d1609;color:#f2b14c;border-radius:6px;padding:4px 9px;white-space:nowrap;flex-shrink:0}
+.startcue::after{content:'';position:absolute;left:50%;bottom:-11px;margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top-color:#f2b14c;animation:cueBob 1.2s ease-in-out infinite}
+@keyframes cueBob{50%{transform:translateY(5px)}}
+body.fresh .startcue{display:flex}
+body.fresh .room .frame{animation:roomGlow 1.6s ease-in-out infinite}
+@keyframes roomGlow{0%,100%{stroke:#111214;stroke-width:5}50%{stroke:#f2b14c;stroke-width:7}}
+body.noq #accuse{background:transparent;color:var(--soft);border-color:rgba(239,230,210,.35)}
+body.noq #accuse:hover{color:#fff;border-color:var(--red)}
 #det{transition:transform .9s ease}
 #det.walk .body{animation:bob .2s 4 alternate}@keyframes bob{to{transform:translateY(-3px)}}
 .led{animation:pulse 1.2s infinite}.pin{animation:pinb 1s infinite alternate}@keyframes pinb{to{transform:translateY(-5px)}}
@@ -285,7 +295,8 @@ body[data-s="game"]{background:linear-gradient(rgba(5,7,12,.30),rgba(5,7,12,.55)
 <div id="game" class="hide">
   <div class="wrap">
     <div class="main">
-      <div class="bld"><svg viewBox="0 0 800 600" id="building" role="group"></svg></div>
+      <div class="bcol"><div class="startcue" id="startcue" role="note"><b data-t="cueStep"></b><span data-t="cue"></span></div>
+      <div class="bld"><svg viewBox="0 0 800 600" id="building" role="group"></svg></div></div>
       <div class="side">
         <div class="paper interview closed" id="iv">
           <button class="x" id="close" data-t="close"></button>
@@ -335,6 +346,7 @@ en:{coverNo:'CRIMINAL REPORT · ACME HOLDINGS HQ',polar:'HQ, London · night shi
  ptsH:'Points',tagEv:'EVIDENCE',tagCl:'CLEARED',tagNo:'NOTHING',pEv:'points to the culprit',pCl:'rules something out',pNo:'"nothing unusual here"',pRight:'Each right answer on the charge',pWrong:'Each wrong answer',pBonus:'All three right',pExtra:'Speed bonus and +5 for each question you save',
  meta:'3 real cases · about 5 minutes · nothing is saved',startBtn:'Open the first case file',unsolved:'Unsolved',
  hudScore:'SCORE',hudDwell:'DWELL TIME',hudQ:'QUESTIONS LEFT',close:'Close',lead:'Lead',evlog:'Evidence log · tap to revisit',
+ cueStep:'Start here',cue:'Tap any room in the building to interview the person who works there.',
  hint:'Tap a room in the building to interview whoever works there. You have 5 questions for the whole case.',charge:'Charge the culprit',
  chargeSheet:'Charge sheet · score',nameCulprit:'Name the culprit',chargeRule:'Each right answer +15, each wrong one −5. All three right: +20 bonus.',fWho:'Identity abused',fTool:'Method',fRoom:'Point of entry',keep:'Keep investigating',file:'File the charge',
  foot:'A game by AvabyteGuard. Fictional company and staff; the "this really happened" notes are real public cases. Personal opinions. Nothing you do here is saved.',
@@ -362,6 +374,7 @@ es:{coverNo:'INFORME CRIMINAL · SEDE DE ACME HOLDINGS',polar:'Sede, Londres · 
  ptsH:'Puntos',tagEv:'EVIDENCIA',tagCl:'DESCARTADO',tagNo:'NADA',pEv:'apunta al culpable',pCl:'descarta algo',pNo:'«aquí no hay nada raro»',pRight:'Cada acierto en la acusación',pWrong:'Cada error',pBonus:'Las tres correctas',pExtra:'Bonus por rapidez y +5 por cada pregunta que ahorres',
  meta:'3 casos reales · unos 5 minutos · no se guarda nada',startBtn:'Abrir el primer expediente',unsolved:'Sin resolver',
  hudScore:'PUNTOS',hudDwell:'TIEMPO DE PERMANENCIA',hudQ:'PREGUNTAS',close:'Cerrar',lead:'Pista',evlog:'Registro de evidencias · toca para volver',
+ cueStep:'Empieza aquí',cue:'Toca cualquier sala del edificio para entrevistar a la persona que trabaja allí.',
  hint:'Toca una sala del edificio para entrevistar a quien trabaja allí. Tienes 5 preguntas para todo el caso.',charge:'Acusar al culpable',
  chargeSheet:'Hoja de acusación · puntos',nameCulprit:'Nombra al culpable',chargeRule:'Cada acierto +15, cada error −5. Las tres correctas: +20 de bonus.',fWho:'Identidad usada',fTool:'Método',fRoom:'Punto de entrada',keep:'Seguir investigando',file:'Presentar la acusación',
  foot:'Un juego de AvabyteGuard. Empresa y personal ficticios; las notas «esto pasó de verdad» son casos públicos reales. Opiniones personales. No se guarda nada de lo que haces aquí.',
@@ -487,12 +500,12 @@ function rebuildHunches(){const k=CASES[c];$('#hunches').innerHTML=k.hints.slice
 function hint(why){const k=CASES[c];if(hintLvl>=k.hints.length)return;const h=P(k.hints[hintLvl++]);rebuildHunches();
  const t=$('#toast');t.innerHTML=`<p class="lab">${T('hunchOf')(hintLvl,k.hints.length)} · ${esc(T(why))}</p><p class="tw" style="margin:4px 0 0;font-size:16px">${esc(h)}</p>`;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),7000)}
 function addPts(n){total=Math.max(0,total+n);$('#score').textContent=total;if(!n)return;const d=document.createElement('span');d.className='delta '+(n>0?'p':'m');d.textContent=(n>0?'+':'')+n;$('#scoreBox').appendChild(d);setTimeout(()=>d.remove(),1200)}
-function start(){$('#tokBox').style.display='';left=MAX;done={};seq=[];qPts=0;hintLvl=0;streak=0;$('#toast').classList.add('hide');$('#score').textContent=total;room=null;found=[];asked={};pick={};secs=0;
+function start(){document.body.classList.add('fresh','noq');$('#tokBox').style.display='';left=MAX;done={};seq=[];qPts=0;hintLvl=0;streak=0;$('#toast').classList.add('hide');$('#score').textContent=total;room=null;found=[];asked={};pick={};secs=0;
  caseHeader();rebuildHunches();SFX.page();
  $('#clock').textContent='0:00';clearInterval(tick);tick=setInterval(()=>{secs++;$('#clock').textContent=fmt(secs);if(secs===50||secs===100||secs===150)hint('whyTime')},1000);
  $$('.room').forEach(g=>{g.classList.remove('here');g.querySelector('.cnt').textContent=''});
  $('#det').style.transform='translate(30px,552px)';detX=30;$('#detImg').setAttribute('href','img/det-stand.png');$('#iv').classList.add('closed');['#ivLab','#wit','#qs','#ivNote'].forEach(x=>$(x).innerHTML='');$('#hint').classList.remove('hide');evlog();tok();show('game')}
-function enter(r,quiet){room=r;const R=ROOMS.find(x=>x.id===r),d=$('#det');
+function enter(r,quiet){room=r;document.body.classList.remove('fresh');const R=ROOMS.find(x=>x.id===r),d=$('#det');
  if(!quiet){d.classList.remove('walk');void d.getBoundingClientRect();d.classList.add('walk');
   const nx=R.x+R.w-40;$('#detFlip').setAttribute('transform',nx<detX?'scale(-1,1)':'');detX=nx;$('#detImg').setAttribute('href','img/det-walk.png');clearTimeout(detT);detT=setTimeout(()=>{$('#detImg').setAttribute('href','img/det-stand.png');$('#detFlip').setAttribute('transform','')},950);
   d.style.transform=`translate(${nx}px,${R.y+R.h-6}px)`}
@@ -519,7 +532,7 @@ function renderIv(fresh){const k=CASES[c],r=room;
 function evlog(){const q=lang==='es'?['«','»']:['"','"'];
  $('#log').innerHTML=found.length?found.map(f=>`<div class="row" data-r="${f.r}"><span class="tg ${f.kd}">${T(TAGK[f.kd])}</span><b>${esc(RN(f.r))}</b> · ${esc(qText(CASES[c],f.r,f.i))}<br><span class="tw">${q[0]}${esc(answer(f.r+'|'+f.i))}${q[1]}</span></div>`).join(''):`<p class="tw" style="margin:6px 0 0;color:var(--pmut)">${T('emptyLog')}</p>`;
  $$('#log .row').forEach(x=>x.onclick=()=>enter(x.dataset.r))}
-function ask(i){const k=CASES[c];if(!room||left<=0)return;const key=room+'|'+i;if(asked[key]||(!k.rq&&done[i]!=null))return;const kd=kind(key);asked[key]=1;if(!k.rq)done[i]=room;left--;seq.push(kd);tok();
+function ask(i){const k=CASES[c];if(!room||left<=0)return;const key=room+'|'+i;if(asked[key]||(!k.rq&&done[i]!=null))return;document.body.classList.remove('noq');const kd=kind(key);asked[key]=1;if(!k.rq)done[i]=room;left--;seq.push(kd);tok();
  streak=kd==='ev'?0:streak+1;if(streak>=2){streak=0;setTimeout(()=>hint('whyEmpty'),600)}
  const g=kd==='ev'?QG:kd==='cl'?0:-QB;(kd==='ev'?SFX.good:kd==='cl'?SFX.cleared:SFX.bad)();qPts+=g;addPts(g);found.push({r:room,i,kd});evlog();
  $(`.room[data-r="${room}"] .cnt`).textContent+='●';renderIv(i)}
